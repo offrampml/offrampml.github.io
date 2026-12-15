@@ -1,0 +1,90 @@
+name: Request a free migration check
+description: Your OpenAI fine-tune is being shut down. Tell us about the task and we'll reply in this issue.
+title: "Migration check: <task type>, <model>"
+labels: ["migration-check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not paste training data, prompts, outputs, logs, API keys or anything about your customers. We only need the shape of the problem; the migration check itself runs on your machine against the training file you already own.
+
+        Fine-tuned gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini models on the OpenAI platform shut down on **January 14, 2027**. Azure fine-tuned gpt-4o / gpt-4o-mini deployments retire on **March 31, 2027**.
+  - type: dropdown
+    id: model
+    attributes:
+      label: Which model did you fine-tune?
+      options:
+        - gpt-4o-mini
+        - gpt-4o
+        - gpt-4.1-mini
+        - gpt-4.1
+        - gpt-4.1-nano / o4-mini / gpt-3.5-turbo (already shut down)
+        - Other / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: hosting
+    attributes:
+      label: Where is it hosted?
+      options:
+        - OpenAI platform
+        - Azure OpenAI / Microsoft Foundry
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: What does the fine-tune do?
+      options:
+        - Classification / routing / tagging
+        - Extraction to JSON or a fixed schema
+        - Text-to-SQL or code generation
+        - Summarization / rewriting in a house style
+        - Vision (documents, UI, images)
+        - Chat / agent behaviour
+        - Other (describe below)
+    validations:
+      required: true
+  - type: dropdown
+    id: volume
+    attributes:
+      label: Roughly how many calls a month?
+      options:
+        - Under 100k
+        - 100k to 1M
+        - 1M to 10M
+        - Over 10M
+        - Not in production yet
+    validations:
+      required: true
+  - type: dropdown
+    id: examples
+    attributes:
+      label: How many training examples do you still have?
+      options:
+        - Under 500
+        - 500 to 5,000
+        - 5,000 to 50,000
+        - Over 50,000
+        - We no longer have the training file
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else (optional)
+      description: Latency or accuracy you need, what you've tried (e.g. prompting the replacement model), your timeline. No customer data.
+  - type: input
+    id: contact
+    attributes:
+      label: Private contact route (optional)
+      description: If you'd rather not continue in public, name a company contact page or business address we can use. Leave blank to continue in this issue.
+  - type: checkboxes
+    id: nodata
+    attributes:
+      label: Confirm
+      options:
+        - label: This issue contains no customer data, training examples, prompts, logs or secrets.
+          required: true
