@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offramp ML — move off OpenAI fine-tunes before January 14</title>
+<meta name="description" content="OpenAI's fine-tuned gpt-4o and gpt-4.1 models shut down on January 14, 2027. Offramp ML moves your task to a small open model you control, keeps a frontier model as a calibrated fallback, and proves parity on your own data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f1b);--ink:light-dark(#0c1f1c,#e9f3ef);--muted:light-dark(#47605a,#9fbab2);--line:light-dark(#dfe8e5,#1f3a34);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f3f7f5,#102a25)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.04;margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px}
+.hero{background:var(--green);color:#fff}
+.hero .lede{color:var(--lime)}
+.lede{font-size:19px;color:var(--muted);max-width:62ch}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(28px,5vw,56px)}
+nav b{font-family:"Inter Tight",sans-serif;font-size:20px}
+nav a{text-decoration:none;font-weight:600;color:var(--lime)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.clock{background:rgba(255,255,255,.08);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.big{font-size:clamp(64px,11vw,120px);font-weight:800;line-height:1;color:var(--lime)}
+.clock .lbl{color:#cfe3dc}
+.clock .warn{color:var(--coral);font-weight:700}
+.btn{display:inline-block;background:var(--lime);color:var(--green);padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700;min-height:44px}
+.btn.alt{background:transparent;color:#fff;border:2px solid var(--lime)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border-radius:14px;padding:20px}
+.step span{display:inline-block;font-weight:700;color:var(--green);background:var(--lime);border-radius:6px;padding:0 8px;margin-bottom:8px}
+.cascade{display:grid;gap:10px;margin-top:20px}
+.bar{display:flex;height:44px;border-radius:10px;overflow:hidden;font-weight:600;font-size:14px}
+.bar div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.small{background:var(--green);color:#fff}
+.fallback{background:var(--coral);color:#1b0b07}
+.note{font-size:13.5px;color:var(--muted)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tier{border:2px solid var(--line);border-radius:14px;padding:22px}
+.price{font-family:"Inter Tight",sans-serif;font-size:30px;font-weight:800;margin:4px 0 8px}
+.tier ul{margin:0;padding-left:18px}
+footer{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="band hero" style="margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px)"><div class="wrap">
+  <nav><b>Offramp ML</b><a href="#start">Free migration check →</a></nav>
+  <div class="grid">
+    <div>
+      <h1>Your OpenAI fine-tune stops working on January 14.</h1>
+      <p class="lede">OpenAI stopped accepting new fine-tuning jobs on December 15, 2026. Fine-tuned gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini models shut down on January 14, 2027. We move your task to a small open model you control, keep a frontier model as a calibrated fallback for the hard cases, and prove parity on your own data before you switch.</p>
+      <p><a class="btn" href="#start">Get a free migration check</a> &nbsp; <a class="btn alt" href="#how">How it works</a></p>
+    </div>
+    <div class="clock" aria-live="polite">
+      <div class="lbl">Days until fine-tuned gpt-4o / 4.1 models shut down</div>
+      <div class="big" id="days">—</div>
+      <div class="lbl">January 14, 2027 · <span class="warn">New fine-tuning jobs ended December 15</span></div>
+      <p class="note" style="color:#cfe3dc;margin-top:12px">Source: OpenAI's deprecations page (developers.openai.com/api/docs/deprecations).</p>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>Small model for most traffic. Frontier model for the rest.</h2>
+  <p class="lede">Your fine-tune did one narrow job well. A small open model trained on the same examples can usually do that job — and when it isn't sure, the request goes to a frontier model. That's how ads ranking has run for years: a cheap model in front, an expensive one behind, and a calibrated threshold between them.</p>
+  <div class="cascade" id="cascade">
+    <div class="bar"><div class="small" id="c-small" style="width:80%">Small model</div><div class="fallback" id="c-fb" style="width:20%">Fallback</div></div>
+    <p class="note" id="c-note">Illustration. The split for your task comes from your own data and the accuracy you require.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><span>1</span><h3>Check your data</h3><p>Our open-source toolkit validates your OpenAI training file, finds duplicates and contradictions, and converts it for open-model training. It runs on your machine.</p></div>
+    <div class="step"><span>2</span><h3>Train and compare</h3><p>We train two or three small candidates and score them against your current fine-tune on held-out examples, with confidence intervals — a parity report, not a vibe check.</p></div>
+    <div class="step"><span>3</span><h3>Switch safely</h3><p>We set the fallback threshold for the accuracy you need, ship an OpenAI-compatible endpoint you own, and cut over behind a flag.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="start" style="background:var(--card)"><div class="wrap">
+  <h2>Start before the deadline</h2>
+  <div class="tiers">
+    <div class="tier"><h3>Migration check</h3><div class="price">Free</div><ul><li>Run our toolkit on your training file</li><li>Data-quality report</li><li>Recommended small models and a cost estimate</li></ul></div>
+    <div class="tier"><h3>Migration sprint</h3><div class="price">from $18,000</div><ul><li>Golden eval set and baseline</li><li>2–3 trained candidates, parity report</li><li>Calibrated fallback and cutover</li><li>Weights and eval set are yours</li></ul></div>
+    <div class="tier"><h3>Model ops</h3><div class="price">from $3,000/mo</div><ul><li>Monthly retrain on fresh traffic</li><li>Drift and regression evals</li><li>Re-distill when better open models ship</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:16px">Open an issue at <a href="https://github.com/offrampml">github.com/offrampml</a> with your task type, monthly volume and which model you fine-tuned. Never send customer data in an issue.</p>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap note">Offramp ML · Small models with a calibrated fallback · Not affiliated with OpenAI.</div></footer>
+
+<script>
+{
+  const end = new Date(2027, 0, 14);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.max(0, Math.round((end - today) / 86400000));
+  document.getElementById('days').textContent = String(days);
+  fetch('data/demo.json').then((r) => r.ok ? r.json() : null).then((d) => {
+    if (!d || typeof d.smallShare !== 'number') return;
+    const s = Math.round(d.smallShare * 100);
+    document.getElementById('c-small').style.width = s + '%';
+    document.getElementById('c-fb').style.width = (100 - s) + '%';
+    document.getElementById('c-small').textContent = 'Small model ' + s + '%';
+    document.getElementById('c-fb').textContent = 'Fallback ' + (100 - s) + '%';
+    document.getElementById('c-note').textContent = d.note || '';
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
