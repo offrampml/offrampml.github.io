@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - label: How the migration works
+    url: https://offrampml.github.io/#how
+    about: The small-model-plus-fallback approach and what the free check covers.

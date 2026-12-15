@@ -54,12 +54,12 @@ footer{border-top:1px solid var(--line)}
 </head>
 <body>
 <header class="band hero" style="margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px)"><div class="wrap">
-  <nav><b>Offramp ML</b><a href="#start">Free migration check →</a></nav>
+  <nav><b>Offramp ML</b><a href="https://github.com/offrampml/offrampml.github.io/issues/new?template=migration-check.yml">Free migration check →</a></nav>
   <div class="grid">
     <div>
       <h1>Your OpenAI fine-tune stops working on January 14.</h1>
       <p class="lede">OpenAI stopped accepting new fine-tuning jobs on December 15, 2026. Fine-tuned gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini models shut down on January 14, 2027. We move your task to a small open model you control, keep a frontier model as a calibrated fallback for the hard cases, and prove parity on your own data before you switch.</p>
-      <p><a class="btn" href="#start">Get a free migration check</a> &nbsp; <a class="btn alt" href="#how">How it works</a></p>
+      <p><a class="btn" href="https://github.com/offrampml/offrampml.github.io/issues/new?template=migration-check.yml">Get a free migration check</a> &nbsp; <a class="btn alt" href="#how">How it works</a></p>
     </div>
     <div class="clock" aria-live="polite">
       <div class="lbl">Days until fine-tuned gpt-4o / 4.1 models shut down</div>
@@ -91,7 +91,8 @@ footer{border-top:1px solid var(--line)}
     <div class="tier"><h3>Migration sprint</h3><div class="price">from $18,000</div><ul><li>Golden eval set and baseline</li><li>2–3 trained candidates, parity report</li><li>Calibrated fallback and cutover</li><li>Weights and eval set are yours</li></ul></div>
     <div class="tier"><h3>Model ops</h3><div class="price">from $3,000/mo</div><ul><li>Monthly retrain on fresh traffic</li><li>Drift and regression evals</li><li>Re-distill when better open models ship</li></ul></div>
   </div>
-  <p class="note" style="margin-top:16px">Try the open-source toolkit at <a href="https://github.com/offrampml/ft-escape">github.com/offrampml/ft-escape</a>, or open an issue there with your task type, monthly volume and which model you fine-tuned. Never send customer data in an issue.</p>
+  <p style="margin-top:20px"><a class="btn" id="intake" href="https://github.com/offrampml/offrampml.github.io/issues/new?template=migration-check.yml">Request a free migration check</a></p>
+  <p class="note">It's a short form on GitHub (task type, model, monthly volume). No new account if you already use GitHub,. We reply in the issue. The form is public, so never include customer data, prompts or training examples: the check itself runs on your machine with our open-source toolkit, <a href="https://github.com/offrampml/ft-escape">ft-escape</a>.</p>
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="wrap note">Offramp ML · Small models with a calibrated fallback · Not affiliated with OpenAI.</div></footer>
