@@ -1,0 +1,1 @@
+{"smallShare": 0.947, "note": "Public demo (Banking77, 77 intents): a small model handled 94.7% of traffic at 90.6% accuracy with a Claude Sonnet fallback — about 19× cheaper than Sonnet alone. Baseline is few-shot prompting, not a fine-tune. Your split comes from your own data."}
